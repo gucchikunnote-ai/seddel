@@ -522,7 +522,7 @@ const g={},und=[];
 list.forEach(n=>{const k=nk(n);if(k)(g[k]=g[k]||[]).push(n);else und.push(n)});
 const today=new Date();today.setHours(0,0,0,0);
 const kd=k=>{const r=g[k].find(n=>n.dk)||g[k][0];return dtOf(r)};
-const keys=Object.keys(g).sort((x,y)=>{const A=kd(x),B=kd(y),T=today.getTime();const past=k=>kd(k)<T&&!g[k].some(n=>!n.done&&/(以降|過ぎ|〜|~)/.test(n.t));return((past(x)-past(y))||(A-B))});
+const keys=Object.keys(g).sort((x,y)=>kd(x)-kd(y));
 keys.forEach(k=>{
 const tv=x=>{const v=tk(x.t);return v<0?1e9:v};
 const arr=g[k].sort((x,y)=>(tv(x)-tv(y))||(x.id-y.id));
